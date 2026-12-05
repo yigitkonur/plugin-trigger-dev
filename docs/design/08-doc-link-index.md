@@ -134,7 +134,7 @@ URL prefix `https://trigger.dev/docs/` is omitted in the path column. "L" = bund
 | Prisma errors in deploy | [config/extensions/prismaExtension](https://trigger.dev/docs/config/extensions/prismaExtension) | `mode` since 4.1.1 |
 | CLI version mismatch in CI | [github-actions](https://trigger.dev/docs/github-actions) · [upgrading-packages](https://trigger.dev/docs/upgrading-packages) | MIG-08 |
 | 422 after deploy (stale version) | [deployment/atomic-deployment](https://trigger.dev/docs/deployment/atomic-deployment) | DEP-06 |
-| No alert received | [troubleshooting-alerts#why-it-goes-quiet](https://trigger.dev/docs/troubleshooting-alerts#why-it-goes-quiet) | — |
+| No alert received | [troubleshooting-alerts#how-alerts-work](https://trigger.dev/docs/troubleshooting-alerts#how-alerts-work) | — |
 | Swallowed errors / NestJS | [troubleshooting](https://trigger.dev/docs/troubleshooting) (page; anchor ambiguous) · [errors-retrying](https://trigger.dev/docs/errors-retrying) | TSK-08, TSK-25 |
 | Webhook didn't trigger | [webhooks/deliveries](https://trigger.dev/docs/webhooks/deliveries) | `beta` |
 | `ChatChunkTooLargeError` | [ai-chat/patterns/large-payloads](https://trigger.dev/docs/ai-chat/patterns/large-payloads) | CHT-17 |

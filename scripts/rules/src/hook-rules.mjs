@@ -206,8 +206,8 @@ export const handRules = [
   {
     id: "SCH-06", family: "SCH", severity: "info", tier: "audit", detect: "S", scope: "code", target: "cloud",
     match: { type: "regex", pattern: R`\bcron\s*:\s*(?:\{[^{}]*?\bpattern\s*:\s*)?["'\x60]\s*(?:\*|\*/(?:[1-9]|[1-5]\d)|\d+(?:,\d+)+)\s+\S+\s+\S+\s+\S+\s+\S+\s*["'\x60]` },
-    message: "cron fires more often than hourly; Trigger.dev Cloud Free rejects schedules more frequent than once an hour",
-    fix: "use an hourly or slower cron, or a paid plan", fix_mode: "flag-only", doc: "https://trigger.dev/docs/tasks/scheduled",
+    message: "cron fires more often than hourly; each firing is a run, so confirm the cadence is intended (docs before 4.9 said Cloud Free rejects this; the 4.9.3 docs no longer do)",
+    fix: "keep it if intended; otherwise use an hourly or slower cron", fix_mode: "flag-only", doc: "https://trigger.dev/docs/tasks/scheduled",
     examples: {
       bad: ['import { schedules } from "@trigger.dev/sdk";\nexport const t = schedules.task({ id: "t", cron: "*/15 * * * *", run: async () => {} });',
             'import { schedules } from "@trigger.dev/sdk";\nexport const t = schedules.task({ id: "t", cron: { pattern: "0,30 * * * *", timezone: "UTC" }, run: async () => {} });'],

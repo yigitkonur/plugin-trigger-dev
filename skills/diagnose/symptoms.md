@@ -13,7 +13,7 @@ Always run the first check with an explicit environment. Doc paths are relative 
 | `COULD_NOT_FIND_EXECUTOR` | dynamic `import()` of task modules | grep for `await import(` | `troubleshooting#could_not_find_executor` |
 | 429 on trigger | trigger in a loop; batch bucket empty; webhook ingest limit | TRQL `api.rate_limit.denied` | `troubleshooting#rate-limit-exceeded`, `limits#rate-limits` |
 | Runs Expired | TTL passed while queued | `list_runs` status; the task's `ttl` | `runs#time-to-live-ttl` |
-| Schedule didn't fire, or fired late | dev CLI not running; not in the latest deploy; UTC vs local time; Cloud Free hourly floor; 60-minute spreading window | `list_runs` for the schedule's task | `tasks/scheduled` |
+| Schedule didn't fire, or fired late | dev CLI not running; not in the latest deploy; UTC vs local time; 60-minute default spreading window (`window: "0m"` to opt out) | `list_runs` for the schedule's task | `tasks/scheduled` |
 | A schedule fires several times | `schedules.create` without a `deduplicationKey`, called repeatedly | grep `schedules.create` (rule SCH-01) | `limits#schedules`, `tasks/scheduled` |
 | Idempotency returned an old run | successful or cancelled runs keep the key (30-day TTL); plain keys are run-scoped since 4.3.1 | `runs.retrieve` on the returned id | `idempotency` |
 | "Parallel waits are not supported" | `Promise.all` around waits | grep (rule TSK-01) | `troubleshooting#parallel-waits-are-not-supported` |
@@ -29,7 +29,7 @@ Always run the first check with an explicit environment. Doc paths are relative 
 | 422 after deploy | stale `TRIGGER_VERSION` or external id | the CI env | `deployment/atomic-deployment` |
 | Prisma errors in a deploy | missing extension, missing `mode`, no generate step | `trigger.config.ts` | `config/extensions/prismaExtension` |
 | Realtime hook returns nothing or 401 | token has no scopes, wrong run id, expired token | the token route | `realtime/auth` |
-| No alert despite failures | only an error-group alert, and the group is Unresolved | dashboard Alerts (a human) | `troubleshooting-alerts#why-it-goes-quiet` |
+| No alert despite failures | the alert already raised and sits in Needs attention until someone marks it resolved (it notifies once per raise; Errors and Query "new results" alerts never recover), or only a legacy error-group alert exists | dashboard Alerts (a human) | `troubleshooting-alerts#how-alerts-work` |
 | Webhook didn't trigger | filtered; secret not set; 429; provider not registered | MCP `list_webhook_deliveries` then `get_webhook_delivery` | `webhooks/deliveries` |
 | Chat: history gone after a deploy or crash | no object store on a self-host and no `storage` | config and env | `ai-chat/patterns/persistence-and-replay` |
 | Chat: first reply is slow | cold boot | Preload or Head Start | `ai-chat/fast-starts` |
