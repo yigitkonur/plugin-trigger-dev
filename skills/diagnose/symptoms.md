@@ -29,7 +29,7 @@ Always run the first check with an explicit environment. Doc paths are relative 
 | 422 after deploy | stale `TRIGGER_VERSION` or external id | the CI env | `deployment/atomic-deployment` |
 | Prisma errors in a deploy | missing extension, missing `mode`, no generate step | `trigger.config.ts` | `config/extensions/prismaExtension` |
 | Realtime hook returns nothing or 401 | token has no scopes, wrong run id, expired token | the token route | `realtime/auth` |
-| No alert despite failures | only an error-group alert, and the group is Unresolved | dashboard Alerts (a human) | `troubleshooting-alerts#why-it-goes-quiet` |
+| No alert despite failures | the alert already raised and sits in Needs attention (it notifies once and stays quiet until someone marks it resolved; Errors alerts never recover on their own), or no alert watches that environment | dashboard Alerts (a human), or MCP `list_alerts` | `troubleshooting-alerts#how-alerts-work` |
 | Webhook didn't trigger | filtered; secret not set; 429; provider not registered | MCP `list_webhook_deliveries` then `get_webhook_delivery` | `webhooks/deliveries` |
 | Chat: history gone after a deploy or crash | no object store on a self-host and no `storage` | config and env | `ai-chat/patterns/persistence-and-replay` |
 | Chat: first reply is slow | cold boot | Preload or Head Start | `ai-chat/fast-starts` |

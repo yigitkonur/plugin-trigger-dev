@@ -21,12 +21,12 @@ Read with Grep for one key; never load whole. Paths are relative to `https://tri
 | chat agent; chat agent; chat.agent; ai chat; assistant; chat transport | ai-chat/overview, ai-chat/quick-start, ai-chat/backend, ai-chat/frontend, ai-chat/lifecycle-hooks, ai-chat/reference | L | 4.5.0 |  | since 4.5.0 |
 | chat: migrate route; chat migrate route; useChat route; route handler; resumable-stream | ai-chat/migrating-from-a-route-handler, ai-chat/upgrade-guide | L |  |  | — |
 | chat: persistence; chat persistence; transcript storage; chat history; hydrateMessages; database persistence | ai-chat/transcript-storage, ai-chat/patterns/database-persistence, ai-chat/patterns/persistence-and-replay, ai-chat/migrating-from-hydrate-messages | L | 4.5.0 |  | self-host needs `OBJECT_STORE_*` |
-| chat: approvals; chat approvals; human in the loop chat; needsApproval; chat questions; actions | ai-chat/patterns/human-in-the-loop, ai-chat/actions, ai-chat/tools | L | 4.5.0 |  | `needsApproval` needs AI SDK ≥ 6 |
+| chat: approvals; chat approvals; human in the loop chat; needsApproval; chat questions; actions | ai-chat/patterns/human-in-the-loop, ai-chat/patterns/tool-permissions, ai-chat/actions, ai-chat/tools | L | 4.5.0 |  | `needsApproval` needs AI SDK ≥ 6; per-user "always allow" grants: tool-permissions (≥ 4.9.0 docs) |
 | chat: server callers; AgentChat | ai-chat/server-chat, ai-chat/sessions, ai-chat/client-protocol | L | 4.5.0 |  |  |
 | chat: Slack; Linear; channels; session routing; chat.event | webhooks/slack, webhooks/linear, webhooks/channels, webhooks/session-routing, self-hosting/env/webapp#webhooks | L | 4.8.0 |  | connector packages `@trigger.dev/slack`, `@trigger.dev/linear`; self-host: hosted webhooks off until the operator enables them |
 | chat: fast first reply; fast first reply; head start; preload; slow first reply; fast starts | ai-chat/fast-starts | L | 4.5.0 |  | Head Start runs step 1 only |
 | chat: long conversations; compaction; long conversations; prompt caching; large payloads; context window | ai-chat/compaction, ai-chat/prompt-caching, ai-chat/patterns/large-payloads, ai-chat/patterns/native-compaction | L | 4.5.0 |  | — |
-| chat: resilience; chat resilience; oom; recovery boot; version upgrades; chat error handling | ai-chat/error-handling, ai-chat/patterns/oom-resilience, ai-chat/patterns/recovery-boot, ai-chat/patterns/version-upgrades | L | 4.5.0 |  | — |
+| chat: resilience; chat resilience; oom; recovery boot; version upgrades; follow-mid-turn; mid-turn handover; skew protection threshold; chat error handling | ai-chat/error-handling, ai-chat/patterns/oom-resilience, ai-chat/patterns/recovery-boot, ai-chat/patterns/version-upgrades, ai-chat/patterns/mid-turn-handover, deployment/skew-protection-threshold | L | 4.5.0 |  | `versionSkew: "follow-mid-turn"` and the threshold need SDK ≥ 4.9.0 |
 | chat: sub-agents/sandbox; sub-agents; sub agents; code sandbox; skills; side channels; delegation | ai-chat/patterns/sub-agents, ai-chat/patterns/code-sandbox, ai-chat/patterns/skills, ai-chat/side-channels | L | 4.5.0 |  | — |
 | chat: test & ship; chat testing; mockChatAgent; chat mcp; chat changelog; test chat agent | ai-chat/testing, ai-chat/mcp, ai-chat/changelog | L | 4.5.0 |  | — |
 | operations; operations; observability; query; trql; reports; health; alerts; replay; bulk actions; dashboards | observability/query, reports, observability/dashboards, troubleshooting-alerts, replaying, bulk-actions | L |  |  | — |
@@ -52,7 +52,7 @@ Read with Grep for one key; never load whole. Paths are relative to `https://tri
 | Prisma errors in deploy | config/extensions/prismaExtension | L |  |  | `mode` since 4.1.1 |
 | CLI version mismatch in CI | github-actions, upgrading-packages | L |  |  | MIG-08 |
 | 422 after deploy (stale version) | deployment/atomic-deployment | L |  |  | DEP-06 |
-| No alert received | troubleshooting-alerts#why-it-goes-quiet | L |  |  | — |
+| No alert received | troubleshooting-alerts#how-alerts-work | L |  |  | — |
 | Swallowed errors / NestJS | troubleshooting, errors-retrying | L |  |  | TSK-08, TSK-25 |
 | Webhook didn't trigger | webhooks/deliveries | L | 4.8.0 |  |  |
 | ChatChunkTooLargeError | ai-chat/patterns/large-payloads | L |  |  | CHT-17 |

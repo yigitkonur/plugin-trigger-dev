@@ -387,7 +387,7 @@ Version gates (`applies_when`):
 | OPS-02 | W | L | failure rate or retry storms per task (TRQL `runs`) | [observability/query](https://trigger.dev/docs/observability/query) |
 | OPS-03 | W | L | memory near the preset ceiling (TRQL `metrics`) | [machines](https://trigger.dev/docs/machines) |
 | OPS-04 | W | L | API 429 denials (`api.rate_limit.denied`) | [observability/query](https://trigger.dev/docs/observability/query#api-rate-limit-metrics) |
-| OPS-05 | I | L | no run-failure alert configured (ask; dashboard) | [troubleshooting-alerts](https://trigger.dev/docs/troubleshooting-alerts#which-alert-type-should-i-use) |
+| OPS-05 | I | L | no run-failure alert configured (ask; dashboard) | [troubleshooting-alerts](https://trigger.dev/docs/troubleshooting-alerts#alert-types) |
 
 **Counts:** MIG 11 · TSK 30 · QUE 6 · SCH 7 · RT 12 · CHT 25 · WH 6 · CFG 12 · DEP 13 · COST 7 · OPS 5 = **134 rules**, 14 of them hook tier.
 
@@ -422,7 +422,7 @@ Version gates (`applies_when`):
 | Billing limit reached (Cloud) | spend cap | dashboard (human) | [troubleshooting](https://trigger.dev/docs/troubleshooting#runs-queued-because-a-billing-limit-was-reached) |
 | Deploy `resource_exhausted` | build infra limits | deploy output | [troubleshooting](https://trigger.dev/docs/troubleshooting#resource_exhausted) |
 | `No loader is configured for ".node" files` | native module not external | config | [config/config-file](https://trigger.dev/docs/config/config-file#external) |
-| No alert despite failures | only an error-group alert, group Unresolved | dashboard Alerts (human) | [troubleshooting-alerts](https://trigger.dev/docs/troubleshooting-alerts#why-it-goes-quiet) |
+| No alert despite failures | only an error-group alert, group Unresolved | dashboard Alerts (human) | [troubleshooting-alerts](https://trigger.dev/docs/troubleshooting-alerts#how-alerts-work) |
 | Webhook didn't trigger (Beta) | filtered; secret not set; 429; provider not registered | `list_webhook_deliveries` → `get_webhook_delivery` | [webhooks/deliveries](https://trigger.dev/docs/webhooks/deliveries) |
 | Chat: history gone after deploy/crash | no object store (self-host) and no storage | config + env | [ai-chat/patterns/persistence-and-replay](https://trigger.dev/docs/ai-chat/patterns/persistence-and-replay) |
 | Chat: first reply slow | cold boot | Preload/Head Start | [ai-chat/fast-starts](https://trigger.dev/docs/ai-chat/fast-starts) |

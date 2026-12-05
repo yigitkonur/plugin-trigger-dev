@@ -39,6 +39,6 @@ export const fanOut = task({
 - `Promise.all` around `triggerAndWait` or `batchTriggerAndWait`; use batch APIs or a sequential loop (TSK-01)
 - More than 1,000 items per call, or no `BatchTriggerError` handling; chunk, and on `isRateLimited` wait `retryAfterMs` (TSK-06)
 - `concurrency: { perKey }` without `total` grows unbounded with active keys (QUE-04)
-- `.runs` on a `batchTrigger` result (SDK ≥ 4); use `batch.retrieve(handle.batchId)` (MIG-06)
+- `.runs` on a `batchTrigger` result (SDK ≥ 4); use `batch.retrieve(handle.batchId)` (MIG-06). The `batch.triggerByTask()` handle has no `runs`, `isCached` or `idempotencyKey` either (from 4.9.0 it is typed as just `batchId`, `runCount` and a read token; older types promised more and threw at runtime): use `batch.retrieve(batchId)` or `batch.triggerByTaskAndWait()`
 
 **Docs:** https://trigger.dev/docs/triggering · https://trigger.dev/docs/concurrency · https://trigger.dev/docs/idempotency · https://trigger.dev/docs/limits#batch-trigger-rate-limits · https://trigger.dev/docs/troubleshooting#parallel-waits-are-not-supported

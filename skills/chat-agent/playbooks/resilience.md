@@ -5,7 +5,7 @@
 - `oomMachine` when a turn can spike memory: it is the only retry path (`maxAttempts` becomes 2 internally) and reruns the failed turn once on the larger machine.
 - No retry for other errors. Use AI SDK provider retries for transient model failures; after a failed turn, the user resends or you call `regenerate()`.
 - Default recovery when a kept partial reply is acceptable; `onRecoveryBoot` when you need a banner, a drop-partial policy or a blocking `beforeBoot` write (its errors fail the run).
-- Pinned sessions follow their pin by default. `versionSkew: "hold"` when a long tool chain must not move; `chat.requestUpgrade({ externalDeploymentId })` to move to a named build; `lockToVersion` only for a hard freeze, since upgrades cannot escape it.
+- Pinned sessions follow their pin by default. `versionSkew: "follow-mid-turn"` (SDK ≥ 4.9.0) when a deploy that fixes a broken tool must reach a reply that is already running: the turn stops after its current step and the new deployment continues it; the skew protection threshold (`deployment/skew-protection-threshold`) moves every older session once, whatever its pin or `versionSkew`. `versionSkew: "hold"` when a long tool chain must not move; `chat.requestUpgrade({ externalDeploymentId })` to move to a named build; `lockToVersion` only for a hard freeze, since upgrades cannot escape it.
 
 **Order of work:**
 1. Confirm the gate, then check that both token actions (`createStartSessionAction` and the token action) verify the user owns `chatId`; see `chat.agent` in `ai-chat/reference`.
@@ -14,7 +14,7 @@
 4. Sanitise errors via `uiMessageStreamOptions.onError`; move per-worker init into `onBoot`.
 5. Persist failed turns in `onTurnComplete` (`error`, `stopped`).
 6. Write the recovery policy in `onRecoveryBoot` (`recoveredTurns`, `beforeBoot`).
-7. Set the deploy policy with `versionSkew` and `chat.requestUpgrade`; confirm pins in `deployment/atomic-deployment`.
+7. Set the deploy policy with `versionSkew` and `chat.requestUpgrade`; confirm pins in `deployment/atomic-deployment`. For a breaking change that old builds cannot handle, read `guides/ai-agents/deploy-a-breaking-change` before setting a threshold.
 8. Verify as below.
 
 **Invariants:**
@@ -36,7 +36,7 @@
 - Live: MCP chat smoke test (`ai-chat/mcp`) under `trigger dev`. Stop a reply mid-stream and confirm recovery. Redeploy and confirm the pinned session stays on its version until `requestUpgrade`.
 
 **Gates:**
-- `@trigger.dev/sdk` ≥ 4.5.0 for `chat.agent`; version-skew protection needs ≥ 4.5.12.
+- `@trigger.dev/sdk` ≥ 4.5.0 for `chat.agent`; version-skew protection needs ≥ 4.5.12; `versionSkew: "follow-mid-turn"` and the skew protection threshold need ≥ 4.9.0 (the threshold is set from the dashboard or the API on a deployed environment; dev returns 400). Self-host: moving a running turn needs S2 realtime streams.
 - Self-host: `OBJECT_STORE_*` or `storage: TranscriptStorage`, else continuations boot empty (CHT-20). Pass `baseURL` (`ai-chat/reference`); never hard-code the cloud URL.
 
-**Docs:** https://trigger.dev/docs/ai-chat/error-handling · https://trigger.dev/docs/ai-chat/patterns/oom-resilience · https://trigger.dev/docs/ai-chat/patterns/recovery-boot · https://trigger.dev/docs/ai-chat/patterns/version-upgrades · https://trigger.dev/docs/ai-chat/lifecycle-hooks · https://trigger.dev/docs/ai-chat/quick-start · https://trigger.dev/docs/ai-chat/testing · https://trigger.dev/docs/ai-chat/mcp · https://trigger.dev/docs/ai-chat/reference · https://trigger.dev/docs/deployment/atomic-deployment
+**Docs:** https://trigger.dev/docs/ai-chat/error-handling · https://trigger.dev/docs/ai-chat/patterns/oom-resilience · https://trigger.dev/docs/ai-chat/patterns/recovery-boot · https://trigger.dev/docs/ai-chat/patterns/version-upgrades · https://trigger.dev/docs/ai-chat/patterns/mid-turn-handover · https://trigger.dev/docs/deployment/skew-protection-threshold · https://trigger.dev/docs/ai-chat/lifecycle-hooks · https://trigger.dev/docs/ai-chat/quick-start · https://trigger.dev/docs/ai-chat/testing · https://trigger.dev/docs/ai-chat/mcp · https://trigger.dev/docs/ai-chat/reference · https://trigger.dev/docs/deployment/atomic-deployment
