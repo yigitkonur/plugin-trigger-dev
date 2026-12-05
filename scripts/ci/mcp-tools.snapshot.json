@@ -465,7 +465,6 @@
       "prod",
       "preview"
      ],
-     "default": "dev",
      "required": false
     },
     "branch": {
@@ -508,7 +507,6 @@
       "prod",
       "preview"
      ],
-     "default": "dev",
      "required": false
     },
     "branch": {
@@ -870,7 +868,16 @@
    "name": "list_projects",
    "readOnly": true,
    "destructive": false,
-   "params": {}
+   "params": {
+    "organization": {
+     "type": "string",
+     "required": false
+    },
+    "search": {
+     "type": "string",
+     "required": false
+    }
+   }
   },
   {
    "name": "list_prompts",
@@ -931,6 +938,10 @@
      "required": false
     },
     "cursor": {
+     "type": "string",
+     "required": false
+    },
+    "before": {
      "type": "string",
      "required": false
     },
@@ -1715,6 +1726,10 @@
    "readOnly": true,
    "destructive": false,
    "params": {
+    "projectRef": {
+     "type": "string",
+     "required": false
+    },
     "configPath": {
      "type": "string",
      "required": false
@@ -1735,6 +1750,17 @@
     "message": {
      "type": "string",
      "required": true
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "missing_capability",
+      "confusing_error",
+      "docs_discrepancy",
+      "workaround",
+      "other"
+     ],
+     "required": false
     },
     "toolName": {
      "type": "string",
@@ -1866,7 +1892,6 @@
       "prod",
       "preview"
      ],
-     "default": "dev",
      "required": false
     },
     "branch": {
