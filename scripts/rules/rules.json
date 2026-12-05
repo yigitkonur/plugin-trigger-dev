@@ -1898,11 +1898,11 @@
    "scope": "any-text",
    "match": null,
    "judge": "Ask the user whether a run-fails alert exists for the production environment. If one exists the rule clears; if not, report it. An error-group alert on the Errors page complements a run-fails alert but does not replace it.",
-   "live": "No query: mcp-tools.mdx lists no alert tool and no TRQL table holds alert configuration, so ask the user, or have them check the dashboard Alerts page for the production environment for a 'run fails' alert (troubleshooting-alerts.mdx, 'Which alert type should I use?').",
+   "live": "No TRQL table holds alert configuration. MCP `list_alerts` with environment prod lists the alerts; otherwise ask the user, or have them check the dashboard Alerts page for the production environment for a Runs alert that watches failed runs (troubleshooting-alerts.mdx, 'Alert types').",
    "message": "No run-fails alert is configured for the production environment (answered by the user or seen on the dashboard Alerts page).",
    "fix": "On the Alerts page, add a run-fails alert for the production environment; add an error-group alert on the Errors page for new breakages.",
    "fix_mode": "flag-only",
-   "doc": "https://trigger.dev/docs/troubleshooting-alerts#which-alert-type-should-i-use"
+   "doc": "https://trigger.dev/docs/troubleshooting-alerts#alert-types"
   },
   {
    "id": "QUE-01",

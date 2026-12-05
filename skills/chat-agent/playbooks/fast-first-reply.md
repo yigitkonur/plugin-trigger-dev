@@ -27,6 +27,7 @@
 - Browser-supplied `clientData.userId` used to load the user → CHT-23.
 - Token or start action without an ownership check → CHT-05.
 - Trigger options on the transport (`triggerConfig`, `transport.preload(id, opts)`) → CHT-06; set them on `chat.headStart` or `chat.createStartSessionAction`.
+- Approval tool plus Head Start on SDK < 4.9.0 → the tool ran as soon as the agent took over; from 4.9.0 the user is asked first (redeploy the agent), and a second `streamText` call in `run` with the handed-over messages and an approval tool throws: pass the first call's response messages.
 - Preload and Head Start enabled together → no catalog id; the docs say "pick one, not both".
 - Head Start first turn runs a `hydrateMessages` hook with a bare `UPDATE` → no catalog id; `onPreload` did not run, so upsert the row.
 
@@ -39,6 +40,7 @@
 **Gates:**
 - `@trigger.dev/sdk` >= 4.5.0 for `chat.agent`.
 - AI SDK 5/6/7; approvals need AI SDK 6+ (CHT-16).
+- The transport renews its session token only through your `accessToken` callback (4.9.0): return a freshly minted token from your server; `chat.writeTurnComplete({ publicAccessToken })` is deprecated and ignored.
 - Serverless timeout covers step 1, agent boot and tool calls.
 - Self-host: the route runs on your server; continuations need a configured object store or `storage` (CHT-20).
 

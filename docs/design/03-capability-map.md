@@ -310,7 +310,7 @@ Columns: **Solves** (user goal) · **Reach for when** · **Avoid when** · **Com
 | TRQL query | Questions over runs/metrics/LLM | Failure rates, p95, cost, memory, 429s | Title-case status values; plan lookback clipping | [observability/query](https://trigger.dev/docs/observability/query) |
 | health report | Deterministic Flow/Execution/Liveness verdict | "Is prod healthy?" | Wrong env (MCP default dev, CLI default prod) | [reports](https://trigger.dev/docs/reports) |
 | dashboards | Saved widgets | Team visibility | Plan limits | [observability/dashboards](https://trigger.dev/docs/observability/dashboards) |
-| alerts | Run fails / deploy / error groups | Production | Error-group alert goes quiet while Unresolved (dashboard-only setup) | [troubleshooting-alerts](https://trigger.dev/docs/troubleshooting-alerts) |
+| alerts | Run fails / deploy / error groups | Production | Alert goes quiet while it sits in Needs attention (dashboard-only setup) | [troubleshooting-alerts](https://trigger.dev/docs/troubleshooting-alerts) |
 | replay / bulk actions | Re-run after a fix | Incidents | Bulk filter defaults to the last 7 days | [replaying](https://trigger.dev/docs/replaying), [runs/bulk-actions](https://trigger.dev/docs/runs/bulk-actions) |
 | run tests | Manual test runs | Dashboard testing | No sidebar page any more (Tasks page) | [run-tests](https://trigger.dev/docs/run-tests) |
 

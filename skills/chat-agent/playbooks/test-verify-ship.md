@@ -4,7 +4,7 @@
 **Decide:**
 - Offline `mockChatAgent` for every change; MCP smoke test only after it passes.
 - Platform snapshot (default) unless your database must own history, then `storage: TranscriptStorage`. Self-host snapshots need `OBJECT_STORE_*`.
-- Pinned sessions (stored `externalDeploymentId`) hand over at the next turn boundary; `versionSkew: "hold"` opts one agent out; `lockToVersion` is never cleared by `requestUpgrade`.
+- Pinned sessions (stored `externalDeploymentId`) hand over at the next turn boundary; `versionSkew: "hold"` opts one agent out, `"follow-mid-turn"` (SDK ≥ 4.9.0) also moves a reply that is still running; `lockToVersion` is never cleared by `requestUpgrade`.
 - CI deploy with `--external-id <commit>` when sessions may be pinned (skew protection needs v4.5.12+).
 
 **Order of work:**
