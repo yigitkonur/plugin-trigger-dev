@@ -11,7 +11,7 @@ Shared by `build`, `init` and `new`. The goal is the architecture, not a form. A
 | Q5 | *How much volume, and any limits?* → Low · Bursts from many users · Large batches (1k+) · A rate-limited external API | queues, `concurrency.perKey`, batch API, debounce, idempotency | the user already stated volume. For a single background or scheduled job, assume "Low" and say so. |
 | Q6 (only for long workflows) | *What does it wait for?* → A fixed time · A person's approval · An external callback · Another task's result | `wait.for` vs waitpoint token vs webhook waiter (beta) vs `triggerAndWait` | Q1's free text already says |
 
-Not asked at setup (they belong to `ship`): CI system, preview branches, Vercel or GitHub integration, where env vars come from. Ask about the plan tier only when the recommendation depends on it (schedules more often than hourly, preview branches, restricted API keys, private networking).
+Not asked at setup (they belong to `ship`): CI system, preview branches, Vercel or GitHub integration, where env vars come from. Ask about the plan tier only when the recommendation depends on it (schedule counts, preview branches, restricted API keys, private networking).
 
 ## Answers → architecture
 

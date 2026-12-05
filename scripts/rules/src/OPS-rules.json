@@ -68,12 +68,12 @@
    "detect": "L",
    "scope": "any-text",
    "match": null,
-   "judge": "Ask the user whether a run-fails alert exists for the production environment. If one exists the rule clears; if not, report it. An error-group alert on the Errors page complements a run-fails alert but does not replace it.",
-   "live": "No query: mcp-tools.mdx lists no alert tool and no TRQL table holds alert configuration, so ask the user, or have them check the dashboard Alerts page for the production environment for a 'run fails' alert (troubleshooting-alerts.mdx, 'Which alert type should I use?').",
-   "message": "No run-fails alert is configured for the production environment (answered by the user or seen on the dashboard Alerts page).",
-   "fix": "On the Alerts page, add a run-fails alert for the production environment; add an error-group alert on the Errors page for new breakages.",
+   "judge": "Ask the user whether a failure alert exists for the production environment: an \"Any run failing\" or \"Failure rate climbing\" alert (Runs), or a legacy task run failure alert. If one exists the rule clears; if not, report it. An Errors alert complements a Runs alert but does not replace it.",
+   "live": "MCP list_alerts with environment \"prod\" (list_alert_capabilities first); otherwise ask the user, or have them check the dashboard Alerts page for a Runs alert (troubleshooting-alerts.mdx, 'Runs alerts').",
+   "message": "No run-failure alert is configured for the production environment (answered by the user or seen on the dashboard Alerts page).",
+   "fix": "On the Alerts page, add an Any run failing (or Failure rate climbing) alert for the production environment; add an Errors alert (Watch on the Errors page) for new breakages. A raised alert stays quiet until it is marked resolved.",
    "fix_mode": "flag-only",
-   "doc": "https://trigger.dev/docs/troubleshooting-alerts#which-alert-type-should-i-use"
+   "doc": "https://trigger.dev/docs/troubleshooting-alerts#runs-alerts"
   }
  ]
 }

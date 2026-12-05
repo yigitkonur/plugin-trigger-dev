@@ -5,7 +5,7 @@
 - `oomMachine` when a turn can spike memory: it is the only retry path (`maxAttempts` becomes 2 internally) and reruns the failed turn once on the larger machine.
 - No retry for other errors. Use AI SDK provider retries for transient model failures; after a failed turn, the user resends or you call `regenerate()`.
 - Default recovery when a kept partial reply is acceptable; `onRecoveryBoot` when you need a banner, a drop-partial policy or a blocking `beforeBoot` write (its errors fail the run).
-- Pinned sessions follow their pin by default. `versionSkew: "hold"` when a long tool chain must not move; `chat.requestUpgrade({ externalDeploymentId })` to move to a named build; `lockToVersion` only for a hard freeze, since upgrades cannot escape it.
+- Pinned sessions follow their pin by default. `versionSkew: "hold"` when a long tool chain must not move; `"follow-mid-turn"` (SDK ≥ 4.9.0) when a fix must reach a running long reply at its next step (`ai-chat/patterns/mid-turn-handover`); the skew protection threshold (dashboard Session upgrades or the API, `deployment/skew-protection-threshold`) moves older sessions to the current deployment when an old build is broken; `chat.requestUpgrade({ externalDeploymentId })` to move to a named build; `lockToVersion` only for a hard freeze, since upgrades cannot escape it.
 
 **Order of work:**
 1. Confirm the gate, then check that both token actions (`createStartSessionAction` and the token action) verify the user owns `chatId`; see `chat.agent` in `ai-chat/reference`.
@@ -39,4 +39,4 @@
 - `@trigger.dev/sdk` ≥ 4.5.0 for `chat.agent`; version-skew protection needs ≥ 4.5.12.
 - Self-host: `OBJECT_STORE_*` or `storage: TranscriptStorage`, else continuations boot empty (CHT-20). Pass `baseURL` (`ai-chat/reference`); never hard-code the cloud URL.
 
-**Docs:** https://trigger.dev/docs/ai-chat/error-handling · https://trigger.dev/docs/ai-chat/patterns/oom-resilience · https://trigger.dev/docs/ai-chat/patterns/recovery-boot · https://trigger.dev/docs/ai-chat/patterns/version-upgrades · https://trigger.dev/docs/ai-chat/lifecycle-hooks · https://trigger.dev/docs/ai-chat/quick-start · https://trigger.dev/docs/ai-chat/testing · https://trigger.dev/docs/ai-chat/mcp · https://trigger.dev/docs/ai-chat/reference · https://trigger.dev/docs/deployment/atomic-deployment
+**Docs:** https://trigger.dev/docs/ai-chat/error-handling · https://trigger.dev/docs/ai-chat/patterns/oom-resilience · https://trigger.dev/docs/ai-chat/patterns/recovery-boot · https://trigger.dev/docs/ai-chat/patterns/version-upgrades · https://trigger.dev/docs/ai-chat/patterns/mid-turn-handover · https://trigger.dev/docs/deployment/skew-protection-threshold · https://trigger.dev/docs/ai-chat/lifecycle-hooks · https://trigger.dev/docs/ai-chat/quick-start · https://trigger.dev/docs/ai-chat/testing · https://trigger.dev/docs/ai-chat/mcp · https://trigger.dev/docs/ai-chat/reference · https://trigger.dev/docs/deployment/atomic-deployment

@@ -8,10 +8,10 @@
 - `schedules.task` with `cron` — because fixed schedules are code-owned and sync on `trigger dev` or deploy.
 - `schedules.create({ task, cron, timezone, externalId, deduplicationKey })` — because per-user schedules are created at runtime; one schedule per `deduplicationKey`.
 - `delay` — because a single future run needs no cron; there is no maximum on `delay`, and the TTL clock starts only after it elapses.
-- `window` — because new schedules spread runs over a 60-minute default; `"0m"` fires on the exact cron minute on paid plans (Free treats it as the 60-minute minimum).
+- `window` — because new schedules spread runs over a 60-minute default; `"0m"` fires on the exact cron minute.
 - Rejected: `schedules.create` for fixed schedules — because the docs prefer declarative for them, and imperative schedules need per-environment keys.
 
-**Gates:** Cloud plan limits. Free: cron no more often than hourly, 60-minute minimum window, 10 schedules per project (Hobby 100, Pro 1,000+). Self-hosted deployments are unrestricted. No beta flag or version gate in the pinned docs.
+**Gates:** Cloud plan limits. Schedules per project: Free 10, Hobby 100, Pro 1,000+. The pre-4.9 docs also gave Free an hourly cron floor and a 60-minute minimum window; the 4.9.3 docs no longer say so (check `tasks/scheduled` if a create call is rejected). No beta flag or version gate in the pinned docs.
 
 **Ask only if unknown:**
 - Fixed or per-user? Fixed means declarative `cron`; per-user means `schedules.create` with `externalId`.

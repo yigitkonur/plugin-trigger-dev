@@ -5,14 +5,14 @@ Read with Grep for one key; never load whole. Paths are relative to `https://tri
 | key | pages | L | since | flags | note |
 |---|---|---|---|---|---|
 | background-job; background job; background task; async work; run in background; queue a job; trigger task | tasks/overview, triggering, tasks/schemaTask, errors-retrying, idempotency, runs/max-duration | L |  |  | `maxDuration` is CPU time |
-| scheduled-pipeline; scheduled; cron; schedule; recurring job; nightly; hourly; schedules.task | tasks/scheduled, limits#schedules, runs#time-to-live-ttl | L |  | plan | Free plan: no more often than hourly (`plan`) |
+| scheduled-pipeline; scheduled; cron; schedule; recurring job; nightly; hourly; schedules.task | tasks/scheduled, limits#schedules, runs#time-to-live-ttl | L |  | plan | schedule count is plan-gated; 60-minute default window (`window: "0m"` opts out) |
 | fan-out-batch; fan-out; batch; batch trigger; bulk; many items; per-tenant; concurrency key | triggering, limits#batch-trigger-rate-limits, concurrency#concurrency-keys-and-per-tenant-limits, idempotency | L |  |  | batch 1,000 since 4.3.1 |
 | long-workflow-waits; wait; long workflow; sleep; delay; wait.for; wait.until; durable workflow | wait, wait-for, wait-until, concurrency#short-time-based-waits-keep-their-slot, how-it-works | L |  |  | < 60 s keeps the slot; ≤ 5 s billed |
 | human-in-the-loop-and-callbacks; human in the loop; approval; callback; wait token; waitpoint; external event | wait-for-token, realtime/react-hooks/use-wait-token, webhooks/waiters, webhooks/human-in-the-loop | L |  |  | webhook waiters need SDK 4.8.0 |
 | progress-ui; progress; progress bar; realtime; useRealtimeRun; metadata; live updates; react hooks; streams ui | realtime/overview, runs/metadata, realtime/auth, realtime/react-hooks/subscribe, tasks/streams, realtime/react-hooks/streams, limits#realtime-connections | L |  |  | metadata 256 KB |
 | heavy-compute; heavy compute; build extension; extensions; puppeteer; playwright; ffmpeg; python; native; machine; browser; media | config/extensions/overview, machines, runs/heartbeats, config/extensions/playwright, config/extensions/lightpanda, config/extensions/additionalPackages, config/extensions/audioWaveform | L |  |  | most extensions affect deployed builds only; `pythonExtension` also moves scripts in dev |
 | webhook secret cli; webhooks set-secret; webhooks generate-secret; signing secret from terminal | cli-webhooks-commands, webhooks/connect | L | 4.8.3 |  | pipes or env file, never prints the secret; `--env` defaults to prod, pass `--previous-secret-ttl` in scripts |
-| webhook-driven; webhook; webhooks; incoming webhook; stripe webhook; github webhook | webhooks/overview, webhooks/public-beta, webhooks/sources, webhooks/connect, webhooks/filters, webhooks/deliveries, idempotency, self-hosting/env/webapp#webhooks | L | 4.8.0 |  | hosted endpoints are a public beta open to every organization (the API may change before GA); your own route + `idempotency` is the stable fallback and the path below 4.8.0; self-host: off until the operator enables it |
+| webhook-driven; webhook; webhooks; incoming webhook; stripe webhook; github webhook | webhooks/overview, webhooks/verification, webhooks/connect, webhooks/filters, webhooks/deliveries, idempotency, self-hosting/env/webapp#webhooks | L | 4.8.0 |  | hosted endpoints are a public beta open to every organization (the API may change before GA); your own route + `idempotency` is the stable fallback and the path below 4.8.0; self-host: off until the operator enables it |
 | polyglot-caller; polyglot; python; go; ruby; php; rest api; management api; non-typescript; other language; trigger from python | management/tasks/trigger, management/runs/retrieve, management/authentication, apikeys, config/extensions/pythonExtension |  |  |  | management pages are web-only |
 | ai-pipeline; ai pipeline; llm; prompts; ai sdk; structured output; ai task | tasks/schemaTask, ai/prompts, ai/observability, tasks/streams, errors-retrying | L |  |  | — |
 | cost-sensitive; cost; spend; pricing; reduce cost; billing; machine size | how-to-reduce-your-spend, machines, run-usage, billing-limits, observability/query | L |  | cloud | pricing ratios on [pricing](https://trigger.dev/pricing) (`cloud`) |
@@ -26,9 +26,10 @@ Read with Grep for one key; never load whole. Paths are relative to `https://tri
 | chat: Slack; Linear; channels; session routing; chat.event | webhooks/slack, webhooks/linear, webhooks/channels, webhooks/session-routing, self-hosting/env/webapp#webhooks | L | 4.8.0 |  | connector packages `@trigger.dev/slack`, `@trigger.dev/linear`; self-host: hosted webhooks off until the operator enables them |
 | chat: fast first reply; fast first reply; head start; preload; slow first reply; fast starts | ai-chat/fast-starts | L | 4.5.0 |  | Head Start runs step 1 only |
 | chat: long conversations; compaction; long conversations; prompt caching; large payloads; context window | ai-chat/compaction, ai-chat/prompt-caching, ai-chat/patterns/large-payloads, ai-chat/patterns/native-compaction | L | 4.5.0 |  | — |
+| chat: mid-turn upgrade; follow-mid-turn; skew protection threshold; session upgrades; broken chat build | ai-chat/patterns/mid-turn-handover, deployment/skew-protection-threshold, ai-chat/patterns/version-upgrades | L | 4.9.0 |  | `versionSkew: "follow-mid-turn"` and the threshold need SDK 4.9.0; Session upgrades page in the dashboard |
 | chat: resilience; chat resilience; oom; recovery boot; version upgrades; chat error handling | ai-chat/error-handling, ai-chat/patterns/oom-resilience, ai-chat/patterns/recovery-boot, ai-chat/patterns/version-upgrades | L | 4.5.0 |  | — |
 | chat: sub-agents/sandbox; sub-agents; sub agents; code sandbox; skills; side channels; delegation | ai-chat/patterns/sub-agents, ai-chat/patterns/code-sandbox, ai-chat/patterns/skills, ai-chat/side-channels | L | 4.5.0 |  | — |
-| chat: test & ship; chat testing; mockChatAgent; chat mcp; chat changelog; test chat agent | ai-chat/testing, ai-chat/mcp, ai-chat/changelog | L | 4.5.0 |  | — |
+| chat: test & ship; chat testing; mockChatAgent; chat mcp; test chat agent | ai-chat/testing, ai-chat/mcp | L | 4.5.0 |  | — |
 | operations; operations; observability; query; trql; reports; health; alerts; replay; bulk actions; dashboards | observability/query, reports, observability/dashboards, troubleshooting-alerts, replaying, bulk-actions | L |  |  | — |
 | tooling; mcp; mcp tools; cli; cli introduction; building with ai; skills | mcp-tools, cli-introduction, building-with-ai, skills | L |  |  | see [mcp vs cli](mcp-vs-cli.md) |
 | Parallel waits are not supported | troubleshooting#parallel-waits-are-not-supported | L |  |  | TSK-01 |
@@ -52,7 +53,7 @@ Read with Grep for one key; never load whole. Paths are relative to `https://tri
 | Prisma errors in deploy | config/extensions/prismaExtension | L |  |  | `mode` since 4.1.1 |
 | CLI version mismatch in CI | github-actions, upgrading-packages | L |  |  | MIG-08 |
 | 422 after deploy (stale version) | deployment/atomic-deployment | L |  |  | DEP-06 |
-| No alert received | troubleshooting-alerts#why-it-goes-quiet | L |  |  | — |
+| No alert received | troubleshooting-alerts#how-alerts-work | L |  |  | — |
 | Swallowed errors / NestJS | troubleshooting, errors-retrying | L |  |  | TSK-08, TSK-25 |
 | Webhook didn't trigger | webhooks/deliveries | L | 4.8.0 |  |  |
 | ChatChunkTooLargeError | ai-chat/patterns/large-payloads | L |  |  | CHT-17 |
@@ -78,6 +79,6 @@ Read with Grep for one key; never load whole. Paths are relative to `https://tri
 | run tests; test a task; dashboard test | run-tests | L |  |  |  |
 | tasks trigger; trigger from terminal; cli trigger; smoke test a task | cli-tasks-commands | L | 4.7.5 |  | `--wait` prints output, exit 1 on failure |
 | dashboards as code; query.dashboards; custom dashboard; widgets | observability/dashboards, observability/query | L | 4.7.5 |  | MCP `create_dashboard`, `set_dashboard_widgets` |
-| alerts mcp; create_alert; resolve_alert; list_alerts; alert capabilities; query alert; alert on a query | troubleshooting-alerts, mcp-tools | L |  |  | MCP `list_alert_capabilities` first; alerts on a query result (4.8.1+) have no docs page; MCP `create_alert` takes `custom.query` with `query` and `signal` from 4.8.9 |
+| alerts mcp; create_alert; resolve_alert; list_alerts; alert capabilities; query alert; alert on a query | troubleshooting-alerts, mcp-tools | L |  |  | MCP `list_alert_capabilities` first; alerts on a query result (4.8.1+) are in `troubleshooting-alerts#query-alerts`; MCP `create_alert` takes `custom.query` with `query` and `signal` from 4.8.9 |
 | telemetry; spanProcessors; redact telemetry; otel | ai-chat/patterns/redacting-telemetry, ai/observability, config/config-file | L | 4.7.5 |  | `telemetry.spanProcessors`; chat `telemetry` option |
 | replay; bulk actions | replaying, bulk-actions, runs/bulk-actions | L |  |  |  |
