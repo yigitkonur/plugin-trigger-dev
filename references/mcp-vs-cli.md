@@ -10,6 +10,10 @@ The Trigger.dev MCP server (`npx trigger.dev@latest mcp`, shipped by this plugin
 4. **Codex:** the tools are named `trigger.<tool>` (Claude Code: `mcp__plugin_trigger-dev_trigger__<tool>`). Codex starts the MCP server in the plugin folder, not the project, so pass `configPath` (absolute) and `projectRef` on every project call, not only in monorepos; the session facts print both.
 5. **Never trust tool annotations for safety.** `start_dev_server`, `stop_dev_server` and `switch_profile` are annotated read-only but start a process or change state.
 
+## The remote MCP server (a second server, not the one this plugin ships)
+
+Trigger.dev also runs an MCP server at `https://mcp.trigger.dev/mcp` (OAuth or a personal access token). It shares the tool names above and adds roughly 100 dashboard-side tools (logs, errors, queues, schedules, deployments, alerts, bulk actions, webhooks) that the committed `tools/list` snapshot does not cover. Its changes ask for a confirmation link approved in the dashboard (valid 10 minutes, run again with identical arguments); owners and admins choose which can run without asking. Unattended sessions can send `X-Trigger-Confirmation: text` (or `?confirmation=text`) to get that link as plain text. The prod guard only knows the tools in its tables, so for the remote-only tools the server's own confirmation is the gate. A remote server registered under the name `trigger` has the same `mcp__trigger__` prefix as the guard's tables. Docs: https://trigger.dev/docs/mcp-remote · https://trigger.dev/docs/mcp-remote-tools.
+
 ## Decision matrix
 
 | Need | Primary | Fallback (in order) |
@@ -28,7 +32,7 @@ The Trigger.dev MCP server (`npx trigger.dev@latest mcp`, shipped by this plugin
 | Metrics, cost, memory, 429s | MCP `get_query_schema` then `query` (TRQL) | REST `/api/v1/query` (secret key only; a CLI PAT got `401 Invalid API key`); dashboard Query page |
 | Deploy | **CLI** `deploy --env <e>` (or `--prod`; `--external-id`, `--dry-run`, `--native-build`). With a `TRIGGER_ACCESS_TOKEN` that is an environment key, an omitted `--env` targets that key's environment | MCP `deploy` with explicit `environment` |
 | Roll back | CLI `promote <version> --env <e>` | dashboard |
-| Environment variables | CLI `env list/get/set/pull --env <e>` (no dev target). From 4.9.1 `env set --secret-proxy --allowed-domain <d>` stores a value tasks only see as a placeholder (sent only to the allowed domains and, by default, only in `Authorization` and `x-api-key`); `--env` still defaults to prod | dashboard; REST; the `syncEnvVars` extension |
+| Environment variables | CLI `env list/get/set/pull --env <e>` (no dev target). From 4.9.4 secret values never come back through `trigger env`: `get` refuses to print a secret, `pull` skips secrets and, when the environment has any, will not overwrite an existing file even with `--force` (pull into a new one with `--output`). From 4.9.1 `env set --secret-proxy --allowed-domain <d>` stores a value tasks only see as a placeholder (sent only to the allowed domains and, by default, only in `Authorization` and `x-api-key`); `--env` still defaults to prod | dashboard; REST; the `syncEnvVars` extension |
 | Preview branches | CLI `deploy --env preview`, `preview archive`; MCP `list_preview_branches` | dashboard |
 | Replay or cancel runs | MCP `replay_run` / `cancel_run`; bulk: dashboard | CLI `runs replay/cancel --env <e>` (`-y` in CI). From 4.9.2 `dev`, `env`, `runs`, `tasks trigger`, `webhooks secret` and `report` also accept an environment key in `TRIGGER_ACCESS_TOKEN`, so CI needs no personal login (keep passing `--env`; the guard still asks on an omitted one) |
 | Chat-agent smoke test | MCP `list_agents` → `start_agent_chat` → `send_agent_message` → `close_agent_chat` (never prod without asking) | `mockChatAgent` (https://trigger.dev/docs/ai-chat/testing) |
@@ -42,7 +46,7 @@ The Trigger.dev MCP server (`npx trigger.dev@latest mcp`, shipped by this plugin
 | Surface | Default | Trap |
 |---|---|---|
 | CLI `deploy`, `promote` | prod | "deploy this" ships to production |
-| CLI `env list/get/set/pull` | prod | `env pull` writes **prod secrets** into `.env.local`; `--show-values` and `get` print them |
+| CLI `env list/get/set/pull` | prod | `env pull` writes prod variables into `.env.local` and `--show-values` and `get` print them; before 4.9.4 that included secrets, from 4.9.4 secrets are always left out |
 | CLI `runs cancel/replay` | prod | cancels a live run |
 | CLI `report`, `runs list/get` | prod | read-only; wrong data if you meant dev |
 | package.json scripts such as `"deploy:trigger": "trigger deploy"` | prod | the alias hides the default |
@@ -59,7 +63,7 @@ The plugin's prod guard (hook H3) asks before the implicit-prod CLI calls above 
 |---|---|
 | **Not logged in** | `search_docs` still answers. In a test with an empty profile directory (CLI 4.7.4) MCP `whoami`, `list_profiles`, `list_orgs`, `dev_server_status` and `stop_dev_server` did not answer within 60 s, so check the login with the CLI `whoami` first. Offer the resumable login (a human approves in the browser). Never create an account for the user. |
 | **No Node / npx** | MCP and CLI are both down. Give static guidance plus the REST API with the secret key. Writing tasks needs Node: say so and point to https://trigger.dev/docs/quick-start. The hooks skip silently. |
-| **MCP server failed to start** | Use the CLI equivalents above; docs from the local pinned `.mdx`, then the web `.md`. |
+| **MCP server failed to start** | Check `node --version` first: CLI 4.9.7 and later need Node.js 22.22 or later (Node 18 and 20 are end of life), and the plugin starts the server with `npx trigger.dev@latest`. Upgrade Node, or pin an older CLI on purpose; otherwise use the CLI equivalents above and the docs from the local pinned `.mdx`, then the web `.md`. |
 | **Offline** | Local pinned docs and the plugin's own decisions only; say the live checks were skipped. |
 | **Self-host** (`TRIGGER_API_URL` or a non-default profile URL) | CLI and MCP work through the profile. The REST base comes from `TRIGGER_API_URL`. Drop or flag cloud-only advice: API-key presets, plan limits, GitHub/Vercel integrations, private networking, billing limits. Chat agents need `OBJECT_STORE_*` for snapshots. |
 | **User runs the server with `--readonly`** | Write tools are absent: use the CLI for writes (still guarded). |

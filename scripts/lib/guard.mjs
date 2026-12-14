@@ -133,9 +133,9 @@ export function cliFinding({ sub, args }) {
   if (sub === "promote") return { what: "trigger promote", doc: DOC.promote, envs: "staging|preview|prod", why: "promotes in prod when --env is omitted" };
   if (sub === "env") {
     if (first === "set") return { what: "trigger env set", doc: DOC.env, envs: "staging|preview|prod", why: "writes to the prod environment when --env is omitted" };
-    if (first === "get") return { what: "trigger env get", doc: DOC.env, envs: "staging|preview|prod", why: "reads (and prints) a prod value when --env is omitted" };
-    if (first === "pull") return { what: "trigger env pull", doc: DOC.env, envs: "staging|preview|prod", why: "writes the prod environment's variables, secrets included, into .env.local when --env is omitted" };
-    if (first === "list" && args.includes("--show-values")) return { what: "trigger env list --show-values", doc: DOC.env, envs: "staging|preview|prod", why: "prints prod values (secrets included) when --env is omitted" };
+    if (first === "get") return { what: "trigger env get", doc: DOC.env, envs: "staging|preview|prod", why: "reads (and prints) a prod value when --env is omitted (secret values only before CLI 4.9.4)" };
+    if (first === "pull") return { what: "trigger env pull", doc: DOC.env, envs: "staging|preview|prod", why: "writes the prod environment's variables into .env.local when --env is omitted (CLI before 4.9.4 wrote secrets too; later ones skip them)" };
+    if (first === "list" && args.includes("--show-values")) return { what: "trigger env list --show-values", doc: DOC.env, envs: "staging|preview|prod", why: "prints prod values when --env is omitted (CLI before 4.9.4 printed secrets too)" };
     return null;
   }
   if (sub === "runs") {

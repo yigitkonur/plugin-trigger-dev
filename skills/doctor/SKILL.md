@@ -15,7 +15,7 @@ Report a table of checks, each OK, WARN or FAIL with the evidence and the fix. N
 
 | Check | How | Fix when not OK |
 |---|---|---|
-| Node ≥ 18 on PATH | `node --version` | The plugin's edit checks and prod guard need Node and skip silently without it. Tasks need Node too (https://trigger.dev/docs/quick-start). |
+| Node ≥ 22.22 on PATH (≥ 18 is enough for the plugin's own hooks) | `node --version` | The plugin's edit checks and prod guard run on Node 18, and skip silently without it. Trigger.dev CLI 4.9.7 and later, which `npx trigger.dev@latest` and the plugin's MCP server start, need Node 22.22 or later (Node 18 and 20 are end of life): below that WARN, upgrade Node (or pin an older CLI on purpose). Tasks need Node too (https://trigger.dev/docs/quick-start). |
 | Trigger root and config | the facts above: `roots`, `config` | No root: `/trigger-dev:init`. A config that imports `defineConfig` from a path other than `@trigger.dev/sdk`: rule MIG-07. |
 | SDK is the latest | `trigger-ctx detect --brief --latest` adds "SDK is current" or "N behind latest X" (needs network; skip it offline and say so) | Behind: WARN, and offer `npx trigger.dev@latest update`. A deliberate pin (the user says so, or a deploy needs it) stays; note it once. |
 | Versions aligned | `versions.aligned`, `versions.major` | Mismatch: `npx trigger.dev@latest update` (CI fails on a mismatch). 3.x or 2.x: `scenarios/migrate-v2-v3.md`. |
