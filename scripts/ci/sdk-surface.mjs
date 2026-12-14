@@ -74,7 +74,8 @@ for (const p of ["sdk", "core", "build", "react-hooks"]) {
 
 // A name is deprecated when any declaration says so, except homonyms whose current meaning the plugin teaches:
 // the function concurrencyLimit(), the additionalPackages extension and the task-level onSuccess/onFailure hooks are current; only the options of the same name (queue, build, trigger.config) are deprecated.
-const HOMONYMS = new Set(["concurrencyLimit", "additionalPackages", "onSuccess", "onFailure", "onComplete"]);
+// schemaTask and NamedMachine: since 4.9.5 only the re-exports in `@trigger.dev/sdk/preview` are @deprecated; the root exports are current.
+const HOMONYMS = new Set(["concurrencyLimit", "additionalPackages", "onSuccess", "onFailure", "onComplete", "schemaTask", "NamedMachine"]);
 const deprecated = new Map([...seen].filter(([n, e]) => e.deprecated > 0 && !HOMONYMS.has(n)).map(([n, e]) => [n, e.note]));
 const SHORT = new Set(["init", "cleanup"].filter((n) => deprecated.has(n))); // plain words: only as an object key with a function value
 const LONG = [...deprecated.keys()].filter((n) => /[A-Z]/.test(n) && n.length >= 5);
