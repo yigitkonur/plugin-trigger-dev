@@ -55,4 +55,4 @@ export async function POST(req: Request) {
 - Custom source (`webhooks.custom`) without `idempotencyField` derives its key from body, timestamp and signature, which can change on retry (WH-02)
 - Event types are compile-time only, and filters aren't security: a throwing filter still routes the event, so validate in the handler (WH-04)
 
-**Docs:** https://trigger.dev/docs/idempotency · https://trigger.dev/docs/webhooks/overview · https://trigger.dev/docs/webhooks/sources · https://trigger.dev/docs/webhooks/connect · https://trigger.dev/docs/webhooks/filters · https://trigger.dev/docs/webhooks/deliveries · https://trigger.dev/docs/self-hosting/env/webapp#webhooks · https://trigger.dev/docs/apikeys
+**Docs:** https://trigger.dev/docs/idempotency · https://trigger.dev/docs/webhooks/overview · https://trigger.dev/docs/webhooks/verification · https://trigger.dev/docs/webhooks/connect · https://trigger.dev/docs/webhooks/filters · https://trigger.dev/docs/webhooks/deliveries · https://trigger.dev/docs/self-hosting/env/webapp#webhooks · https://trigger.dev/docs/apikeys

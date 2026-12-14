@@ -20,6 +20,7 @@ Always run the first check with an explicit environment. Doc paths are relative 
 | Parent finishes before its children | an unawaited `trigger()` | grep (rule TSK-03) | `troubleshooting#when-triggering-subtasks-the-parent-task-finishes-too-soon` |
 | `TASK_RUN_UNCAUGHT_EXCEPTION` | an EventEmitter "error" with no listener (db clients, queues) | `get_run_details` | `troubleshooting#uncaught-exceptions` |
 | Environment variable not found in a deployed run | not set for that environment | `npx trigger.dev env list --env <e>` | `troubleshooting#environment-variable-not-found`, `deploy-environment-variables` |
+| `env pull` stops instead of writing, or a secret is missing from `.env.local` | CLI 4.9.4 and later never return secret values and will not overwrite an existing file when the environment has secrets | `npx trigger.dev env pull --env <e> --output <new file>`; secrets are read in the dashboard | `cli-env-commands` |
 | Run shows Completed but nothing happened | swallowed errors (caught and returned); a framework exception filter | code review | `errors-retrying` |
 | Billing limit reached (Cloud) | spend cap hit | dashboard (a human) | `troubleshooting#runs-queued-because-a-billing-limit-was-reached`, `billing-limits` |
 | Deploy fails with `resource_exhausted` | build infrastructure limits | rerun with `--native-build` | `troubleshooting#resource_exhausted` |

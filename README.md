@@ -78,7 +78,7 @@ at user scope the four skill descriptions and the trigger.dev mcp tool names wou
 
 ### needs and steering
 
-**needs:** claude code 2.1.295 or later, and node 18 or later. node runs the edit checks, the prod guard and `audit`; without it they skip quietly.
+**needs:** claude code 2.1.295 or later, and node 18 or later for the plugin's own checks (node 22.22 or later for trigger.dev cli 4.9.7+ and the mcp server that starts from `npx trigger.dev@latest`). node runs the edit checks, the prod guard and `audit`; without it they skip quietly.
 
 **steering level** (run `/plugin configure trigger-dev@plugin-trigger-dev`, or pass `--config steering=quiet` when installing by hand): `full` is the default and runs every hook, `quiet` keeps only the prod guard, `off` turns the hooks off.
 

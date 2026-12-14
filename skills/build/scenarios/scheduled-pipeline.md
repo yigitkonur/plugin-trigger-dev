@@ -37,7 +37,7 @@ await schedules.create({
 **Pitfalls → rules:**
 - Six-field cron (with seconds) is not supported; write five fields (SCH-02).
 - A string cron, or a pattern without `timezone`, runs in UTC; use `{ pattern, timezone }` for business-local times (SCH-03).
-- `schedules.create` without `deduplicationKey` adds another schedule on every call, so runs multiply and cost rises (SCH-01). The key is per project; include the environment name (SCH-04).
+- `schedules.create` without `deduplicationKey` adds another schedule on every call, so runs multiply and cost rises (SCH-01). The key is per project; include the environment name (SCH-04): from 4.9.6 a key that belongs to a schedule in another environment is rejected with a validation error, before that it overwrote that schedule.
 - `schedules.task` with no `cron` and no `schedules.create` never fires (SCH-07). Dev fires only while `trigger dev` runs; staging and production fire only for the latest deployment.
 - Long runs can overlap the next tick. `ttl` only expires runs still queued, so it does not stop overlap; cap it with `concurrency: { total: 1 }` on the task if overlap is harmful (SCH-05).
 
