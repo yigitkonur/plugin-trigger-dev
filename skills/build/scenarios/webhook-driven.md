@@ -29,7 +29,7 @@ export const fulfillOrder = webhook({
   },
 });
 ```
-Then deploy (or `trigger dev`), copy the URL from the Webhooks page into the provider, and set the signing secret (CLI `webhooks set-secret` / `webhooks generate-secret` from 4.8.3, which store it without printing it; MCP `set_webhook_secret` / `generate_webhook_secret`; or the dashboard). Check arrival with `list_webhook_deliveries`.
+Then deploy (or `trigger dev`), copy the URL from the Webhooks page into the provider, and set the signing secret (CLI `webhooks set-secret` / `webhooks generate-secret` from 4.8.3, which store it without printing it; MCP `set_webhook_secret` / `generate_webhook_secret`; or the dashboard). Check arrival with `list_webhook_deliveries` (statuses are lowercase in the API and MCP: `failed`, `filtered`). Some providers (Discord) send a signed check as soon as the URL is saved, so set the credential before saving the URL there. `--to-file`/`.env.local` is not covered by the `.gitignore` that `trigger init` writes (`.trigger` only): check it before a commit.
 
 **Fallback shape (own route, SDK < 4.8 or own domain):**
 ```ts
