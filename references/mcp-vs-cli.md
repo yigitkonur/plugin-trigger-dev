@@ -8,7 +8,7 @@ The Trigger.dev MCP server (`npx trigger.dev@latest mcp`, shipped by this plugin
 2. **Monorepos:** pass `configPath` (and `projectRef`) to every MCP project tool, from the session fingerprint. Run CLI commands from the directory holding `trigger.config.*`, or pass `--config`.
 3. **Which CLI:** version-sensitive commands (`dev`, `deploy`, `update`) use the project's own devDependency (`pnpm exec trigger …`, `npx trigger …`, or the package.json script). `npx trigger.dev@latest` is for commands that don't build code (login, whoami, env, runs, projects) or repos without a devDependency. CI fails when the CLI and `@trigger.dev/*` versions differ (https://trigger.dev/docs/github-actions).
 4. **Codex:** the tools are named `trigger.<tool>` (Claude Code: `mcp__plugin_trigger-dev_trigger__<tool>`). Codex starts the MCP server in the plugin folder, not the project, so pass `configPath` (absolute) and `projectRef` on every project call, not only in monorepos; the session facts print both.
-5. **Never trust tool annotations for safety.** `start_dev_server`, `stop_dev_server` and `switch_profile` are annotated read-only but start a process or change state.
+5. **Never trust tool annotations for safety.** Since 4.9.8 the server annotates every tool (read-only, destructive, outside reach) and the earlier wrong ones are fixed (`start_dev_server`, `stop_dev_server` and `switch_profile` were read-only; now they are not), but `initialize_project`, `create_project_in_org`, `create_alert` and `submit_feedback` are annotated non-destructive although they create or send things, so the guard keeps its own tables.
 
 ## The remote MCP server (a second server, not the one this plugin ships)
 
