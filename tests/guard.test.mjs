@@ -25,6 +25,7 @@ const cases = [
   ["runs cancel asks", bash("trigger runs cancel run_123 -y"), "ask"],
   ["runs list passes", bash("trigger runs list"), null],
   ["dev passes", bash("npx trigger.dev@latest dev"), null],
+  ["build (4.9.8: no login, no API call, never pushes) passes without --env", bash("pnpm exec trigger build --image"), null],
   ["package script alias asks", bash("npm run deploy:trigger"), "ask"],
   ["pnpm alias asks", bash("pnpm deploy:trigger"), "ask"],
   ["pnpm -w (boolean) before an alias asks", bash("pnpm -w deploy:trigger"), "ask"],
